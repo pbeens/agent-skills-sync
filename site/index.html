@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>agent-skills-sync — One Git Source of Truth for AI Agent Profiles &amp; Skills</title>
+    <meta
+      name="description"
+      content="A clean, shareable template for keeping personal AI agent instructions and reusable skills synchronized across macOS, Windows, and Linux using Git."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-brand" href="#top">agent-skills-sync</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#why">How it works</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#onboarding">Safe onboarding</a>
+          <a href="#quick-start">Quick start</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Switch to dark theme"
+          >
+            Dark mode
+          </button>
+          <a
+            class="bmc-link"
+            href="https://buymeacoffee.com/pbeens"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+              <line x1="6" y1="1" x2="6" y2="4" />
+              <line x1="10" y1="1" x2="10" y2="4" />
+              <line x1="14" y1="1" x2="14" y2="4" />
+            </svg>
+            <span>Buy Me a Coffee</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero">
+        <div class="container">
+          <p class="eyebrow">Cross-Platform AI Agent Vault Template</p>
+          <h1>One Git source of truth for your AI agent profiles and skills.</h1>
+          <p class="lead">
+            <code>agent-skills-sync</code> is a clean, personal-data-free starter repository for
+            keeping shared agent instructions, thin platform adapters, and a single canonical
+            <code>skills/</code> folder synchronized across macOS, Windows, and Linux.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn-primary"
+              href="https://github.com/pbeens/agent-skills-sync"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Repository on GitHub
+            </a>
+            <a class="btn-secondary" href="#quick-start">Read Quick Start</a>
+          </div>
+          <ul class="tag-row" aria-label="Supported platforms and tools">
+            <li class="tag">macOS</li>
+            <li class="tag">Windows (PowerShell)</li>
+            <li class="tag">Linux</li>
+            <li class="tag">Gemini</li>
+            <li class="tag">Claude Code</li>
+            <li class="tag">Grok</li>
+            <li class="tag">Codex &amp; Antigravity</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="why" class="section">
+        <div class="container">
+          <p class="eyebrow">Core Capabilities</p>
+          <h2>Built for clarity, safety, and zero duplication</h2>
+          <p class="section-intro">
+            Instead of copying slightly different rules and skills into every tool on every machine,
+            keep one Git-tracked repository and deploy cleanly to your home directory.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <h3>Single source of truth</h3>
+              <p>
+                Keep shared instructions in <code>deploy/AGENTS.md</code> and one canonical
+                <code>skills/</code> folder synced to <code>~/.agents/skills/</code>. Platform files
+                stay thin and link back instead of duplicating content.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Safe skill consolidation</h3>
+              <p>
+                An interactive first-run setup helps you choose your platforms, decide on prompt
+                logging, and safely audit, back up, merge, and consolidate scattered skills.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Read-only computer onboarding</h3>
+              <p>
+                Every new machine starts with a read-only inventory before touching installed files,
+                backed by a <code>Tasks.md</code> startup guardrail and per-machine records.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Personal-data free</h3>
+              <p>
+                Contains no private skills, hostnames, machine records, or prompt history—just one
+                generic <code>humanize</code> exemplar skill so you can see how the structure works.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section section-muted">
+        <div class="container">
+          <p class="eyebrow">Architecture</p>
+          <h2>Clean separation between repo admin and user profiles</h2>
+          <p class="section-intro">
+            Root <code>AGENTS.md</code> governs how agents maintain the repository itself.
+            Everything installed into your home directory lives under <code>deploy/</code> and
+            <code>skills/</code>.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Repository Path</th>
+                  <th scope="col">Installed Destination</th>
+                  <th scope="col">Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>deploy/AGENTS.md</code></td>
+                  <td><code>~/.agents/AGENTS.md</code></td>
+                  <td>Shared cross-platform master profile</td>
+                </tr>
+                <tr>
+                  <td><code>skills/&lt;skill&gt;/</code></td>
+                  <td><code>~/.agents/skills/&lt;skill&gt;/</code></td>
+                  <td>Single canonical copy of reusable skills</td>
+                </tr>
+                <tr>
+                  <td><code>deploy/Gemini.md</code></td>
+                  <td><code>~/.gemini/GEMINI.md</code></td>
+                  <td>Thin Gemini entry pointing to shared profile</td>
+                </tr>
+                <tr>
+                  <td><code>deploy/Claude.md</code></td>
+                  <td><code>~/.claude/CLAUDE.md</code></td>
+                  <td>Thin Claude entry importing shared profile + skill links</td>
+                </tr>
+                <tr>
+                  <td><code>deploy/Grok.md</code></td>
+                  <td><code>~/.grok/rules/00-shared-agents-profile.md</code></td>
+                  <td>Always-on Grok adapter referencing shared profile</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="onboarding" class="section">
+        <div class="container">
+          <p class="eyebrow">Guardrails</p>
+          <h2>Four-phase onboarding for every computer</h2>
+          <p class="section-intro">
+            Avoid accidentally overwriting local rules or skills when you clone your vault onto a
+            second machine.
+          </p>
+          <ol class="steps-list">
+            <li>
+              <strong>Phase 1 — Read-only inventory:</strong> Identify the computer by
+              <code>hostname</code>, inspect <code>~/.agents/</code>, <code>~/.gemini/</code>,
+              <code>~/.claude/</code>, and <code>~/.grok/rules/</code>, and record findings in
+              <code>project-docs/machine-records/</code> without modifying any files.
+            </li>
+            <li>
+              <strong>Phase 2 — Review:</strong> Compare local files against <code>deploy/</code>
+              and <code>skills/</code>, classifying each item as keep, merge, discard, or unknown.
+            </li>
+            <li>
+              <strong>Phase 3 — Backup and install:</strong> Back up existing installed files,
+              apply approved merges, register the computer in <code>project-docs/machines.md</code>,
+              and run the sync script.
+            </li>
+            <li>
+              <strong>Phase 4 — Verify:</strong> Confirm installed files, skill links, and platform
+              entry points, then mark the machine record verified.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="quick-start" class="section section-muted">
+        <div class="container">
+          <p class="eyebrow">Quick Start</p>
+          <h2>Copy the template and just talk to your agent</h2>
+          <p class="section-intro">
+            You do not have to run scripts or remember terminal commands by hand. The easiest way to
+            use <code>agent-skills-sync</code> is to tell—or dictate to—your AI agent what you want
+            in plain language and let it handle the files and scripts for you.
+          </p>
+          <ol class="steps-list">
+            <li>Create your own private copy of <code>agent-skills-sync</code> on GitHub and open it in your AI coding tool.</li>
+            <li>
+              Ask your agent to walk you through <code>project-docs/first-run-setup.md</code>—it
+              will ask which platforms you use, whether you want prompt logging, and help you safely
+              consolidate any existing skills.
+            </li>
+            <li>
+              From day to day, just explain what you want to do. For example:
+              <ul>
+                <li><em>&ldquo;Do an audit of this computer to see if it&rsquo;s up to date.&rdquo;</em></li>
+                <li><em>&ldquo;I want to add a new skill.&rdquo;</em></li>
+                <li><em>&ldquo;Add this skill from this web page or from this GitHub repository.&rdquo;</em></li>
+                <li><em>&ldquo;Sync my profiles and skills on this computer.&rdquo;</em></li>
+              </ul>
+            </li>
+          </ol>
+
+          <h3>Prefer to run the sync scripts yourself?</h3>
+          <p class="section-intro">
+            Running the scripts directly is always optional. If you prefer manual terminal commands
+            on a confirmed computer:
+          </p>
+          <pre><code># macOS &amp; Linux (preview first, then sync)
+./tools/sync-profile.sh --dry-run
+./tools/sync-profile.sh
+
+# Windows PowerShell (preview first, then sync)
+.\tools\sync-profile.ps1 -DryRun
+.\tools\sync-profile.ps1</code></pre>
+
+          <div class="callout">
+            <strong>Heads-up for Mac &amp; Linux users:</strong> The repository includes
+            <code>tools/sync-profile.ps1</code> for Windows PCs. If your editor has the PowerShell
+            extension installed (for example, via Settings Sync), it may show an
+            <em>&ldquo;Unable to find PowerShell!&rdquo;</em> notice on macOS or Linux. Nothing is
+            broken—you can safely dismiss it or disable the PowerShell extension on non-Windows
+            machines.
+          </div>
+
+          <div class="callout">
+            <strong>Note for users copying this template:</strong> Most personal vaults do not need
+            this showcase website. During first-run setup, delete <code>site/</code>,
+            <code>docs/</code>, <code>tools/build-site.sh</code>, and root <code>DESIGN.md</code>.
+            If you do want your own website, replace <code>DESIGN.md</code> with your own design
+            standard before customizing <code>site/</code>.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>agent-skills-sync &middot; Explore. Build. Share.</span>
+        <span>
+          <a href="https://github.com/pbeens/agent-skills-sync" target="_blank" rel="noopener noreferrer">GitHub</a>
+          &middot;
+          <a href="https://peter.beens.ca/" target="_blank" rel="noopener noreferrer">peter.beens.ca</a>
+        </span>
+      </div>
+    </footer>
+
+    <script src="assets/js/theme.js"></script>
+  </body>
+</html>

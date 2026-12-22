@@ -1,0 +1,17 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Local backups and temporary files
+*.bak
+.backups/
+tmp/
+.tmp/
+
+# Local-only checklists or machine-private scratch files
+*.local.md
+!DESIGN.local.md
